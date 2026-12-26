@@ -20,7 +20,10 @@ $('#bilety').innerHTML='<h2>30 экзаменационных билетов</h2
 $('#voprosy').innerHTML=`<h2>64 вопроса к экзамену</h2><input class="s" id="find" type="search" placeholder="Поиск: энтропия, кэш, ГОСТ…" aria-label="Поиск по вопросам"><div class="row" style="margin-top:8px"><button id="only">Только невыученные</button></div>`+SEC.map((s,i)=>`<div class="sec"><h3>${s}</h3>${Q.filter(x=>x.s==i).map(x=>qCard(x.n)).join('')}</div>`).join('')+'<p id="none" class="sub" hidden>Ничего не найдено.</p>';
 let only=false;
 function filter(){const v=$('#find').value.toLowerCase().trim();let any=false;$$('#voprosy .sec').forEach(sec=>{let c=0;$$(':scope>details',sec).forEach(d=>{const x=Q[d.dataset.q-1],ok=(!v||(x.t+x.short+x.body).toLowerCase().includes(v))&&(!only||!S.known[x.n]);d.hidden=!ok;if(ok)c++});sec.hidden=!c;any=any||c>0});$('#none').hidden=any}
-document.addEventListener('toggle',e=>{const d=e.target;if(!d.open)return;const b=$(':scope>.in',d);if(!b||b.childElementCount)return;if(d.dataset.q)b.innerHTML=qBody(Q[d.dataset.q-1]);else if(d.dataset.t!==undefined)b.innerHTML=tBody(+d.dataset.t)},true);
+function fillD(d){const b=$(':scope>.in',d);if(!b||b.childElementCount)return;if(d.dataset.q)b.innerHTML=qBody(Q[d.dataset.q-1]);else if(d.dataset.t!==undefined)b.innerHTML=tBody(+d.dataset.t)}
+document.addEventListener('toggle',e=>{if(e.target.open)fillD(e.target)},true);
+// текст вставляем до раскрытия, чтобы высота анимировалась сразу до полной
+document.addEventListener('click',e=>{const s=e.target.closest('summary');if(s)fillD(s.parentElement)},true);
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
 const nm={2:'двоичную',8:'восьмеричную',10:'десятичную',16:'шестнадцатеричную'},sb={2:'₂',8:'₈',10:'₁₀',16:'₁₆'};
 const bs=(v,b)=>v.toString(b).toUpperCase().replace('.',',');

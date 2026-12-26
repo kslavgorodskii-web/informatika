@@ -34,7 +34,7 @@ function renderL(){
  $('#lesson').innerHTML=`${head()}<div class="lbody"><div class="lname">${lname()}</div>${b}</div><div class="lf" id="lf"><button class="gbtn" id="lgo"${dis}>${btn}</button></div>`;
  const i=$('#lin');if(i)setTimeout(()=>i.focus(),30)}
 function feedback(ok,msg){L.fb=true;const lf=$('#lf');lf.className='lf '+(ok?'good':'bad');const hh=$('#hh');if(hh){hh.textContent='❤️ '+L.hearts;if(!ok)hh.classList.add('hit')}
- lf.innerHTML=`<div class="fbm"><b>${ok?pick(['Верно!','Отлично!','Так держать!','Точно!']):'Неверно'}</b>${msg?`<div>${msg}</div>`:''}</div><button class="gbtn ${ok?'':'red'}" id="lgo">Продолжить</button>`;beep(ok);const g=$('#lgo');g&&g.focus()}
+ lf.innerHTML=`<div class="fbm"><span class="ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><path d="${ok?'m7.500 12.500 3 3 6-6.500':'m8.500 8.500 7 7M15.500 8.500l-7 7'}"/></svg></span><div class="t"><b>${ok?pick(['Верно!','Отлично!','Так держать!','Точно!']):'Неверно'}</b>${msg?`<div>${msg}</div>`:''}</div></div><button class="gbtn ${ok?'':'red'}" id="lgo">Продолжить</button>`;beep(ok);const g=$('#lgo');g&&g.focus()}
 function bump(s,ok){if(!s.c)return;const k=s.c;S.box[k]=ok?Math.min(4,(S.box[k]||0)+1):0}
 function check(){const s=L.q[0];let ok;
  if(s.t=='mc'){if(L.sel===null)return;ok=L.sel===s.a;$$('.opt').forEach((o,i)=>{o.disabled=true;if(i==s.a)o.classList.add('good');else if(i==L.sel)o.classList.add('no')})}
@@ -49,7 +49,7 @@ function tileClick(t){if(L.fb||t.classList.contains('ok'))return;const s=L.q[0],
  const a=$('.tile.sel[data-s="l"]'),b=$('.tile.sel[data-s="r"]');
  if(a.dataset.k==b.dataset.k){[a,b].forEach(x=>{x.classList.remove('sel');x.classList.add('ok');x.disabled=true});beep(true);s.m++;if(s.m==s.pairs.length){const c=s.cs;c.forEach(id=>bump({c:id},L.mt==0));if(L.mt==0){L.ok++;L.xp+=10}else{L.bad++;L.xp+=5}feedback(true,'')}}
  else{L.hearts--;L.mt++;beep(false);[a,b].forEach(x=>{x.classList.add('no');setTimeout(()=>x.classList.remove('no','sel'),450)});const hh=$('#hh');hh.textContent='❤️ '+L.hearts;hh.classList.add('hit');setTimeout(()=>hh.classList.remove('hit'),500);
-  if(L.hearts<=0){L.fb=true;const lf=$('#lf');lf.className='lf bad';lf.innerHTML='<div class="fbm"><b>Сердца закончились</b></div><button class="gbtn red" id="lgo">Продолжить</button>';L.q[0].retry=true}}}
+  if(L.hearts<=0){L.fb=true;const lf=$('#lf');lf.className='lf bad';lf.innerHTML='<div class="fbm"><div class="t"><b>Сердца закончились</b></div></div><button class="gbtn red" id="lgo">Продолжить</button>';L.q[0].retry=true}}}
 function finish(){const perfect=L.bad==0;L.xp+=5+(perfect?10:0);const t=today();S.xp+=L.xp;S.xpDay[t]=(S.xpDay[t]||0)+L.xp;touch();let st=perfect?3:L.bad<=2?2:1;
  if(L.u>=0){const k=L.u+':'+L.lv;S.done[k]=Math.max(S.done[k]||0,st)}S.ses=null;save();
  const acc=Math.round(L.ok/Math.max(1,L.ok+L.bad)*100);
