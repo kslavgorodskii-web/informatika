@@ -1,3 +1,5 @@
+> Сайт переехал: https://kslavgorodskii-web.github.io/ucheba/. Дальше развивается в репозитории kslavgorodskii-web/ucheba, здесь осталось только перенаправление.
+
 # Информатика: подготовка к экзамену
 
 Одностраничный сайт (vanilla JS) с уроками в духе Duolingo/Quizlet и оформлением в стиле Apple. Готовый результат: `index.html`.
